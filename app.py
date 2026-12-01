@@ -220,12 +220,12 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"], .stMarkdown, .stText, button, input { font-family: 'Inter', 'Segoe UI', sans-serif; }
-.block-container { padding-top: 3.2rem; max-width: 1200px; }
+.block-container { padding-top: 2.4rem; padding-bottom: 2rem; max-width: 1240px; animation: fadein .3s ease both; }
 section[data-testid="stSidebar"] { background: #0A2A5E; }
 section[data-testid="stSidebar"] * { color: #E6EEF9 !important; }
 section[data-testid="stSidebar"] a[aria-current="page"] { background: rgba(0,163,224,.22) !important; border-radius: 10px; }
 .kicker { color:#00A3E0; font-weight:700; letter-spacing:.14em; font-size:.78rem; text-transform:uppercase; margin-bottom:.2rem; }
-.h1 { color:#0A2A5E; font-size:2.1rem; font-weight:800; line-height:1.15; margin:0 0 .4rem 0; }
+.h1 { color:#0A2A5E; font-size:1.85rem; font-weight:800; line-height:1.15; margin:0 0 .4rem 0; }
 .lead { color:#4A5B74; font-size:1.05rem; margin-bottom:1rem; }
 .card { background:#fff; border:1px solid #E3EAF3; border-radius:16px; padding:18px 20px; height:100%;
         box-shadow:0 2px 10px rgba(10,42,94,.05); transition:transform .15s, box-shadow .15s; }
@@ -259,10 +259,60 @@ html, body, [data-testid="stMain"], [data-testid="stAppViewContainer"], section[
 ::-webkit-scrollbar { width:10px; height:10px; } ::-webkit-scrollbar-track { background:transparent; }
 ::-webkit-scrollbar-thumb { background:#C9D3E0; border-radius:10px; border:2px solid #fff; }
 ::-webkit-scrollbar-thumb:hover { background:#1F5FAD; }
+
+@keyframes up { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@keyframes fadein { from { opacity:0; } to { opacity:1; } }
+@keyframes sweep { from { opacity:0; transform:translateX(-18px); } to { opacity:1; transform:none; } }
+.card, .kpi, .step, .ref { animation: up .45s cubic-bezier(.2,.8,.2,1) both; }
+.ill { animation: sweep .55s cubic-bezier(.2,.8,.2,1) both; }
+[data-testid="stColumn"]:nth-child(2) .card, [data-testid="stColumn"]:nth-child(2) .kpi { animation-delay:.05s; }
+[data-testid="stColumn"]:nth-child(3) .card, [data-testid="stColumn"]:nth-child(3) .kpi { animation-delay:.10s; }
+[data-testid="stColumn"]:nth-child(4) .card, [data-testid="stColumn"]:nth-child(4) .kpi { animation-delay:.15s; }
+.ill-sm svg { max-height:170px; }
+.stTabs [role="tablist"] { gap:6px; background:#F1F5FB; padding:5px; border-radius:12px; width:fit-content; max-width:100%; border:none !important; }
+.stTabs [data-testid="stTab"] { border-radius:9px; padding:7px 18px; height:auto; font-weight:600; transition:background .2s, color .2s; }
+.stTabs [data-testid="stTab"] p { font-weight:600; color:#4A5B74; }
+.stTabs [data-testid="stTab"]:hover { background:#E3EBF6; }
+.stTabs [data-testid="stTab"][aria-selected="true"] { background:#0A2A5E !important; box-shadow:0 4px 12px rgba(10,42,94,.25); }
+.stTabs [data-testid="stTab"][aria-selected="true"] p { color:#fff !important; }
+.stTabs .react-aria-SelectionIndicator { display:none !important; }
+.stTabs [role="tabpanel"] { animation: up .35s cubic-bezier(.2,.8,.2,1) both; padding-top:.7rem; }
+div[data-testid="stExpander"] details { border-radius:12px; border-color:#E3EAF3; }
+div[data-testid="stExpander"] summary:hover { color:#1F5FAD; }
+a[data-testid="stPageLink-NavLink"] { background:#F1F5FB; border-radius:10px; transition:all .2s; }
+a[data-testid="stPageLink-NavLink"]:hover { background:#0A2A5E; }
+a[data-testid="stPageLink-NavLink"]:hover * { color:#fff !important; }
+.card { padding:14px 16px; }
+
+/* ---- mise en page souple et resserrée ---- */
+html { font-size:15px; }
+[data-testid="stAppViewContainer"], [data-testid="stMain"] { background:#F6F8FC; }
+header[data-testid="stHeader"] { background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid #E6ECF4; }
+header[data-testid="stHeader"] a, header[data-testid="stHeader"] button { border-radius:10px !important; }
+header[data-testid="stHeader"] a[aria-current="page"] { background:#0A2A5E !important; }
+header[data-testid="stHeader"] a[aria-current="page"] * { color:#fff !important; }
+.block-container { max-width:1060px !important; padding-top:4.6rem !important; padding-left:1.4rem; padding-right:1.4rem; }
+.h1 { font-size:1.6rem !important; letter-spacing:-.01em; }
+.lead { font-size:.95rem !important; line-height:1.55; }
+.kicker { font-size:.7rem; }
+.card, .kpi { background:#fff; border:1px solid #E9EEF5; border-radius:18px; box-shadow:0 1px 2px rgba(10,42,94,.04), 0 6px 18px rgba(10,42,94,.05); }
+.card { padding:12px 14px !important; } .card h4 { font-size:.95rem; } .card p, .card li { font-size:.87rem; }
+.kpi { padding:11px 13px; } .kv { font-size:1.45rem !important; } .kl { font-size:.76rem; } .ks { font-size:.74rem; }
+.ico { width:36px; height:36px; border-radius:10px; } .ico svg { width:19px; height:19px; }
+.num { font-size:1.8rem; }
+.ill { max-width:440px; margin-left:auto; } .ill svg { border-radius:18px; }
+.ill-sm { max-width:300px; }
+div[data-testid="stVerticalBlockBorderWrapper"] { border-radius:18px; }
+div[data-testid="stMetric"] { background:#fff; border:1px solid #E9EEF5; border-radius:16px; padding:10px 14px; box-shadow:0 4px 14px rgba(10,42,94,.04); }
+div[data-testid="stMetricValue"] { font-size:1.55rem; }
+.stTabs [role="tablist"] { background:#fff; border:1px solid #E9EEF5 !important; box-shadow:0 2px 8px rgba(10,42,94,.04); }
+.ref { border-radius:14px; border-color:#E9EEF5; }
+.foot { margin-top:1.5rem; font-size:.75rem; }
 .totop { position:fixed; right:28px; bottom:28px; width:46px; height:46px; border-radius:50%; background:#0A2A5E; color:#fff !important;
          display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(10,42,94,.3); z-index:999;
          text-decoration:none !important; font-size:1.3rem; font-weight:800; transition:transform .15s, background .15s; }
 .totop:hover { background:#1F5FAD; transform:translateY(-3px); }
+@media (max-width: 640px) { .ill-sm { display:none; } .totop { right:12px; bottom:12px; width:36px; height:36px; font-size:1rem; opacity:.85; } .kv { font-size:1.6rem; } }
 </style>
 """, unsafe_allow_html=True)
 
@@ -367,50 +417,33 @@ def light(hex_color):
 
 # ------------------------------------------------------------------ pages
 def page_home():
-    c1, c2 = st.columns([1.05, 1], gap="large")
+    c1, c2 = st.columns([1.15, 1], gap="large", vertical_alignment="center")
     with c1:
-        html('<div class="kicker">Réunion de suivi · Alternance</div>'
-             '<div class="h1" style="font-size:2.6rem">Quatre idées pour une production plus agile</div>'
-             '<div class="lead">Propositions d\'amélioration de la gestion de production pour '
-             '<b>Leoni Wiring Systems Berchid</b>, construites à partir de la littérature et des besoins du terrain.</div>')
+        html('<div class="kicker">Alternance · Leoni Wiring Systems Berchid</div>'
+             '<div class="h1" style="font-size:2.3rem">Quatre idées pour une production plus agile</div>'
+             '<div class="lead">Un outil digital pour piloter la ligne : affectation, capacité, équilibrage, routines '
+             'et tableau de bord, à partir des données de l\'entreprise.</div>')
         html('<span class="tag" style="background:#E8F1FC;color:#1F5FAD">Gestion de production</span>'
              '<span class="tag" style="background:#FDF0E3;color:#B4621B">Câblage automobile</span>'
              '<span class="tag" style="background:#E3F6EC;color:#1E8A55">Faible coût</span>')
         st.write("")
-        html('<div class="lead" style="font-size:.95rem">Utilisez le menu à gauche pour parcourir les idées. '
-             'Chaque idée contient une explication, une illustration, un exemple concret, un outil de calcul '
-             'et ses sources. Dans la page <b>Importer les données</b>, vous pouvez charger un fichier Excel de la ligne : '
-             'tous les outils se recalculent avec vos données et les résultats s\'exportent en Excel.</div>')
+        b1, b2 = st.columns(2)
+        b1.page_link(PG["donnees"], label="Importer les données", icon=":material/upload_file:")
+        b2.page_link(PG["dash"], label="Tableau de bord", icon=":material/dashboard:")
     with c2:
         html(f'<div class="ill">{ill.hero()}</div>')
-
     st.write("")
-    header("Notre équipe", "Qui sommes-nous ?")
-    team = [("FM", "Fatiha Mahnoun", "#1F5FAD"), ("KA", "Karima Abdous", "#00A3E0"), ("OK", "Oumaima Khair", "#F4A261")]
-    cols = st.columns(3)
-    for col, (ini, name, c) in zip(cols, team):
-        col.markdown(f'<div class="card"><div class="avatar" style="background:{c}">{ini}</div><h4>{name}</h4>'
-                     f'<p>Élève ingénieure en Génie Industriel et Productique, 5e année, ENSAM Meknès</p></div>',
-                     unsafe_allow_html=True)
-    st.write("")
-    header("Encadrement", "Nos encadrants")
-    enc = [("MB", "Madame Bonou", "Encadrante académique", "ENSAM Meknès", "#0A2A5E", "book"),
-           ("AM", "Anas Madani", "Encadrant industriel", "Leoni Wiring Systems Berchid", "#2BB673", "flag")]
-    cols = st.columns(2)
-    for col, (ini, name, role, org, c, ic) in zip(cols, enc):
-        col.markdown(f'<div class="card" style="display:flex;gap:16px;align-items:center">'
-                     f'<div class="avatar" style="background:{c};margin:0;flex:none">{ini}</div>'
-                     f'<div><span class="tag" style="background:#E8F1FC;color:#1F5FAD">{role}</span>'
-                     f'<h4 style="margin:.4rem 0 .1rem">{name}</h4><p>{org}</p></div></div>', unsafe_allow_html=True)
-    st.write("")
-    html('<div class="band" style="background:#0A2A5E;color:#fff"><b>Notre mission chez Leoni :</b> '
-         'proposer des améliorations concrètes de la gestion de production, dans le cadre de notre alternance.</div>')
-
-    header("Aperçu", "Les quatre idées en un coup d'œil")
     cols = st.columns(4)
     for col, (k, d) in zip(cols, IDEAS.items()):
-        col.markdown(card(d["ic"], d["title"], f"<p>{d['short']}</p>", d["color"], light(d["color"]), f"0{k}"),
-                     unsafe_allow_html=True)
+        with col:
+            html(card(d["ic"], d["title"], f"<p>{d['short']}</p>", d["color"], light(d["color"]), f"0{k}"))
+            st.page_link(PG[k], label="Ouvrir", icon=":material/arrow_forward:")
+    with st.expander("Équipe et encadrants", icon=":material/groups:"):
+        e1, e2 = st.columns(2)
+        e1.markdown("**Réalisé par**  \nFatiha Mahnoun · Karima Abdous · Oumaima Khair  \n"
+                    "Élèves ingénieures GIPR, 5e année, ENSAM Meknès")
+        e2.markdown("**Encadrante académique** : Madame Bonou (ENSAM Meknès)  \n"
+                    "**Encadrant industriel** : Anas Madani (Leoni Wiring Systems Berchid)")
 
 
 def page_start():
@@ -433,22 +466,27 @@ def page_start():
 def idea_sections(k):
     d = IDEAS[k]
     c = d["color"]
-    html(f'<div style="display:flex;gap:14px;align-items:center">{icon(d["ic"], c, light(c))}'
-         f'<div class="kicker" style="margin:0">Idée 0{k}</div></div>'
-         f'<div class="h1" style="margin-top:.4rem">{d["title"]}</div><div class="lead">{d["short"]}</div>')
-    html(f'<div class="ill" style="max-width:980px;margin:0 auto 1rem">{d["svg"]()}</div>')
-    p1, p2 = st.columns([1.2, 1], gap="medium")
-    p1.markdown(f'<div class="card" style="border-left:5px solid {c}">{icon("target", c, light(c))}<h4>Le principe</h4><p>{d["what"]}</p></div>',
-                unsafe_allow_html=True)
-    p2.markdown(f'<div class="card ex" style="border:none;border-left:5px solid #F4A261">{icon("bulb", "#D9822B", "#FDE7CF")}'
-                f'<h4 style="color:#B4621B">Exemple concret</h4><p style="color:#5A4630">{d["ex"]}</p></div>', unsafe_allow_html=True)
-    st.write("")
-    a, b, cc = st.columns(3)
-    a.markdown(card("x", "Aujourd'hui", ul(d["today"]), "#E5484D", "#FDECEC"), unsafe_allow_html=True)
-    b.markdown(card("bulb", "Notre proposition", ul(d["prop"]), c, light(c)), unsafe_allow_html=True)
-    cc.markdown(card("trend", "Le gain pour Leoni", ul(d["gain"]), "#2BB673", "#E3F6EC"), unsafe_allow_html=True)
-    st.write("")
-    return d
+    h1, h2 = st.columns([1.55, 1], gap="medium", vertical_alignment="center")
+    with h1:
+        html(f'<div style="display:flex;gap:12px;align-items:center">{icon(d["ic"], c, light(c))}'
+             f'<div><div class="kicker" style="margin:0">Idée 0{k}</div>'
+             f'<div class="h1" style="margin:0">{d["title"]}</div></div></div>'
+             f'<div class="lead" style="margin:.5rem 0 0">{d["what"]}</div>')
+    with h2:
+        html(f'<div class="ill ill-sm">{d["svg"]()}</div>')
+    t_tool, t_why, t_src = st.tabs(["Outil", "Pourquoi cette idée", "Sources"])
+    with t_why:
+        html(f'<div class="band ex" style="margin-top:.2rem"><b>Exemple concret :</b> '
+             f'<span style="color:#5A4630">{d["ex"]}</span></div>')
+        a_, b_, c_ = st.columns(3)
+        a_.markdown(card("x", "Aujourd'hui", ul(d["today"]), "#E5484D", "#FDECEC"), unsafe_allow_html=True)
+        b_.markdown(card("bulb", "Notre proposition", ul(d["prop"]), c, light(c)), unsafe_allow_html=True)
+        c_.markdown(card("trend", "Le gain pour Leoni", ul(d["gain"]), "#2BB673", "#E3F6EC"), unsafe_allow_html=True)
+    with t_src:
+        for a2, t2, j2, u2 in d["refs"]:
+            html(f'<div class="ref">{icon("link", "#1F5FAD", "#E8F1FC")}<div><a href="{u2}" target="_blank">{a2} ↗</a><br>'
+                 f'{t2}<br><small>{j2}</small></div></div>')
+    return d, t_tool
 
 
 def sources_block(d):
@@ -670,8 +708,12 @@ def page_data():
 
 # ------------------------------------------------------------------ démonstrations branchées sur les données
 def demo_head(title, text):
-    html(f'<h4 style="color:#0A2A5E;margin:0">{title}</h4><p style="color:#6B7A90;font-size:.9rem;margin-bottom:.3rem">{text}</p>')
-    data_badge()
+    src = source_label()
+    col = "#E3F6EC;color:#1E8A55" if src != "Données d'exemple" else "#FFF6EC;color:#B4621B"
+    html(f'<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">'
+         f'<h4 style="color:#0A2A5E;margin:0;font-size:1.15rem">{(lambda t: t[:1].upper() + t[1:])(title.replace("Outil : ", ""))}</h4>'
+         f'<span class="tag" style="background:{col}">Source : {src}</span></div>'
+         f'<p style="color:#6B7A90;font-size:.86rem;margin:.2rem 0 .6rem">{text}</p>')
 
 
 def assign(comp, postes, absents):
@@ -709,9 +751,9 @@ def assign(comp, postes, absents):
 
 
 def page_idea1():
-    d = idea_sections(1)
+    d, tab = idea_sections(1)
     data = get_data()
-    with st.container(border=True):
+    with tab:
         demo_head("Outil : affectation du jour selon les présents",
                   "Choisissez les absents (ou la date du pointage importé) : l'outil propose un remplaçant formé, "
                   "postes critiques d'abord.")
@@ -728,9 +770,9 @@ def page_idea1():
                     default_abs = pres[(pres["Date"] == day) & pres["Statut"].astype(str).str.lower().str.startswith("a")]["Operateur"].astype(str).tolist()
             absents = st.multiselect("Opérateurs absents", comp["Operateur"].astype(str).tolist(), default=default_abs,
                                      key=f"abs_{source_label()}")
-            st.caption("Matrice de polyvalence (1 = formé au poste)")
             pc = [p for p in postes["Poste"].astype(str) if p in comp.columns]
-            st.dataframe(comp.set_index("Operateur")[["Poste_habituel"] + pc].style.map(
+            with st.expander("Voir la matrice de polyvalence", icon=":material/grid_on:"):
+              st.dataframe(comp.set_index("Operateur")[["Poste_habituel"] + pc].style.map(
                 lambda v: "background-color:#DCEBFA;color:#0A2A5E;font-weight:700" if v == 1 else "", subset=pc),
                 use_container_width=True)
         with right:
@@ -753,15 +795,14 @@ def page_idea1():
             st.download_button("Exporter l'affectation (Excel)",
                                to_excel({"Affectation": plan, "Absents": pd.DataFrame({"Operateur": absents})}),
                                f"Affectation_{dt.date.today():%Y%m%d}.xlsx", icon=":material/download:")
-    sources_block(d)
 
 
 def page_idea2():
-    d = idea_sections(2)
+    d, tab = idea_sections(2)
     data = get_data()
     p = params(data)
     ch = charges(data)
-    with st.container(border=True):
+    with tab:
         demo_head("Outil : la ligne peut-elle suivre ?",
                   "Les paramètres viennent du fichier importé. Faites varier la demande, les absences et les heures "
                   "supplémentaires pour tester un scénario.")
@@ -786,10 +827,10 @@ def page_idea2():
         m3.metric("Capacité (pcs/jour)", cap)
         m4.metric("Couverture", f"{couv:.0%}", delta=f"{cap - demande:+d} pcs")
         df = pd.DataFrame({"Indicateur": ["Demande", "Capacité"], "Pièces": [demande, cap]})
-        chart = alt.Chart(df).mark_bar(cornerRadiusEnd=8, height=34).encode(
+        chart = alt.Chart(df).mark_bar(cornerRadiusEnd=8, height=24).encode(
             y=alt.Y("Indicateur:N", title=None, sort=["Demande", "Capacité"]), x=alt.X("Pièces:Q", title="Pièces par jour"),
             color=alt.Color("Indicateur:N", scale=alt.Scale(domain=["Demande", "Capacité"],
-                            range=["#C9D3E0", "#2BB673" if couv >= 1 else "#F4A261"]), legend=None)).properties(height=130)
+                            range=["#C9D3E0", "#2BB673" if couv >= 1 else "#F4A261"]), legend=None)).properties(height=120)
         st.altair_chart(chart, use_container_width=True)
         if couv >= 1:
             st.success("La ligne couvre la demande avec ces hypothèses.", icon=":material/check_circle:")
@@ -798,7 +839,7 @@ def page_idea2():
             hs_need = max(0, manque * cyc / 60 / p["Rendement"])
             st.warning(f"Il manque environ {manque} pièces par jour, soit environ {hs_need:.0f} minutes de production "
                        f"supplémentaires. Autres pistes : renfort polyvalent ou rééquilibrage du poste {goulot}.", icon=":material/warning:")
-        st.markdown("**Comparaison de scénarios**")
+        exp_sc = st.expander("Comparer des scénarios", icon=":material/compare_arrows:")
         sc = [("Base", dem0, 0, 0), ("Absence 10 %", dem0, 10, 0), ("Pic +20 %", int(dem0 * 1.2), 0, 0),
               ("Pic +20 % et absence 10 %", int(dem0 * 1.2), 10, 0), ("Pic +20 % avec 60 min sup", int(dem0 * 1.2), 0, 60),
               ("Scénario choisi", demande, absence, hs)]
@@ -808,18 +849,17 @@ def page_idea2():
             rows.append({"Scénario": n, "Demande": dm, "Absentéisme %": ab, "Heures sup (min)": h, "Cycle (s)": round(cy, 1),
                          "Capacité": ca, "Couverture": f"{co:.0%}", "Décision": "OK" if co >= 1 else f"Manque {dm - ca} pcs"})
         sdf = pd.DataFrame(rows)
-        st.dataframe(sdf, hide_index=True, use_container_width=True)
+        exp_sc.dataframe(sdf, hide_index=True, use_container_width=True)
         st.download_button("Exporter l'étude de capacité (Excel)",
                            to_excel({"Scenarios": sdf, "Charge_postes": ch}), f"Etude_capacite_{dt.date.today():%Y%m%d}.xlsx",
                            icon=":material/download:")
-    sources_block(d)
 
 
 def page_idea3():
-    d = idea_sections(3)
+    d, tab = idea_sections(3)
     data = get_data()
     p = params(data)
-    with st.container(border=True):
+    with tab:
         demo_head("Outil : Concept Line et Yamazumi",
                   "La gamme vient de l'onglet Operations. Modifiez un temps ou changez le poste d'une opération pour "
                   "tester un rééquilibrage, puis exportez la nouvelle version.")
@@ -828,8 +868,27 @@ def page_idea3():
             demande = st.number_input("Demande (pièces / jour)", 1, 100000, int(p["Demande_jour"]), 10)
             takt = p["Ouverture_min"] * 60 / demande
             postes_list = data["Postes"]["Poste"].astype(str).tolist()
-            ed = st.data_editor(data["Operations"][["Poste", "Operation", "Temps_s"]], hide_index=True, num_rows="dynamic",
-                                use_container_width=True, height=430, key=f"ops_{source_label()}",
+            src = source_label()
+            kb, kv = f"ops_base_{src}", f"ops_ver_{src}"
+            base = st.session_state.get(kb)
+            if base is None:
+                base = data["Operations"][["Poste", "Operation", "Temps_s"]].reset_index(drop=True)
+            ver = st.session_state.get(kv, 0)
+            with st.container(border=True):
+                html('<b style="color:#0A2A5E">Déplacer une opération</b>')
+                labels = [f"{r.Poste} · {r.Operation}" for r in base.itertuples()]
+                m1_, m2_ = st.columns([1.6, 1])
+                i_op = m1_.selectbox("Opération", range(len(labels)), format_func=lambda i: labels[i], key=f"mv_op_{src}")
+                new_p = m2_.selectbox("Vers le poste", postes_list, key=f"mv_to_{src}")
+                b1_, b2_ = st.columns(2)
+                if b1_.button("Déplacer", icon=":material/swap_horiz:", type="primary", use_container_width=True):
+                    base = base.copy(); base.loc[i_op, "Poste"] = new_p
+                    st.session_state[kb] = base; st.session_state[kv] = ver + 1; st.rerun()
+                if b2_.button("Réinitialiser", icon=":material/restart_alt:", use_container_width=True):
+                    st.session_state.pop(kb, None); st.session_state[kv] = ver + 1; st.rerun()
+            st.caption("Vous pouvez aussi modifier directement le tableau : double-clic sur une case Poste ou Temps.")
+            ed = st.data_editor(base, hide_index=True, num_rows="dynamic",
+                                use_container_width=True, height=280, key=f"ops_{src}_{ver}",
                                 column_config={"Poste": st.column_config.SelectboxColumn(options=postes_list, required=True),
                                                "Temps_s": st.column_config.NumberColumn("Temps (s)", min_value=0, step=1)})
         with b:
@@ -859,21 +918,21 @@ def page_idea3():
                 order=alt.Order("Rang:N"), tooltip=["Poste", "Operation", "Temps_s"])
             rule = alt.Chart(pd.DataFrame({"t": [takt]})).mark_rule(color="#F4A261", strokeWidth=3, strokeDash=[7, 5]).encode(y="t:Q")
             st.altair_chart((bars + rule).properties(height=340), use_container_width=True)
-        st.dataframe(ch[["Poste", "Designation", "Nb_operateurs", "Charge_s", "Charge_par_op_s", "Ecart_takt_s", "Taux_charge", "Statut"]],
+        with st.expander("Détail de la charge par poste", icon=":material/table_rows:"):
+          st.dataframe(ch[["Poste", "Designation", "Nb_operateurs", "Charge_s", "Charge_par_op_s", "Ecart_takt_s", "Taux_charge", "Statut"]],
                      hide_index=True, use_container_width=True,
                      column_config={"Taux_charge": st.column_config.ProgressColumn("Taux de charge", min_value=0, max_value=1.3, format="percent")})
         st.download_button("Exporter la Concept Line (Excel)",
                            to_excel({"Operations": ed, "Charge_postes": ch,
                                      "Parametres": pd.DataFrame({"Parametre": ["Demande_jour", "Takt_s"], "Valeur": [demande, round(takt, 1)]})}),
                            f"Concept_Line_{dt.date.today():%Y%m%d}.xlsx", icon=":material/download:")
-    sources_block(d)
 
 
 def page_idea4():
-    d = idea_sections(4)
+    d, tab = idea_sections(4)
     data = get_data()
     rout = data["Routines"]
-    with st.container(border=True):
+    with tab:
         demo_head("Outil : checklist de shift et suivi des écarts",
                   "Les points de contrôle viennent de l'onglet Routines. Chaque point non conforme est enregistré "
                   "comme écart et peut être exporté.")
@@ -909,12 +968,11 @@ def page_idea4():
                 st.toast("Checklist enregistrée", icon=":material/check:")
         hist = st.session_state.get("hist")
         if hist is not None and len(hist):
-            st.markdown("**Historique de la session**")
-            st.dataframe(hist, hide_index=True, use_container_width=True)
+            with st.expander(f"Historique de la session ({len(hist)} lignes)", icon=":material/history:"):
+                st.dataframe(hist, hide_index=True, use_container_width=True)
             st.download_button("Exporter l'historique (Excel)", to_excel({"Historique": hist,
                                "Ecarts": hist[hist["Conforme"] == "Non"]}), f"Routines_{dt.date.today():%Y%m%d}.xlsx",
                                icon=":material/download:")
-    sources_block(d)
 
 
 
@@ -934,27 +992,27 @@ def page_roadmap():
              ("Répartition", "Affecter les opérateurs selon les présents.", "users"),
              ("Capacité", "Tester des scénarios de demande et d'absences.", "gauge"),
              ("Routines", "Digitaliser les checklists et faire le bilan.", "check")]
-    html('<div class="tl">' + "".join(
-        f'<div class="step"><div style="display:flex;justify-content:space-between;align-items:center">'
-        f'<div class="n">{i}</div>{icon(ic)}</div><h4 style="color:#0A2A5E;margin:.7rem 0 .2rem">{t}</h4>'
-        f'<p style="color:#4A5B74;font-size:.92rem;margin:0">{b}</p></div>'
-        for i, (t, b, ic) in enumerate(steps, 1)) + '</div>')
-    st.write("")
-    header("Pour avancer", "Ce dont nous avons besoin")
-    need = [("target", "Votre validation", "Choisir avec vous l'idée par laquelle commencer."),
-            ("flag", "Une ligne pilote", "Et un référent méthodes ou production."),
-            ("db", "L'accès aux données", "Postes, temps, compétences, présence (anonymisées).")]
-    cols = st.columns(3)
-    for col, (ic, t, b) in zip(cols, need):
-        col.markdown(card(ic, t, f"<p>{b}</p>"), unsafe_allow_html=True)
-    st.write("")
-    header("À vous de choisir", "Par quelle idée commencer ?")
-    choix = st.radio("Votre choix", [f"0{k} · {d['title']}" for k, d in IDEAS.items()], index=2,
-                     horizontal=True, label_visibility="collapsed")
-    if choix.startswith("03"):
-        st.info("Concept Line digitale : c'est notre recommandation, car elle sert de base aux autres idées.", icon=":material/recommend:")
-    else:
-        st.info(f"Vous avez choisi « {choix[5:]} ». Nous préparerons un prototype sur la ligne pilote.", icon=":material/rocket_launch:")
+    t1, t2, t3 = st.tabs(["Étapes", "Ce dont nous avons besoin", "Votre choix"])
+    with t1:
+        html('<div class="tl">' + "".join(
+            f'<div class="step"><div style="display:flex;justify-content:space-between;align-items:center">'
+            f'<div class="n">{i}</div>{icon(ic)}</div><h4 style="color:#0A2A5E;margin:.7rem 0 .2rem">{t}</h4>'
+            f'<p style="color:#4A5B74;font-size:.92rem;margin:0">{b}</p></div>'
+            for i, (t, b, ic) in enumerate(steps, 1)) + '</div>')
+    with t2:
+        need = [("target", "Votre validation", "Choisir avec vous l'idée par laquelle commencer."),
+                ("flag", "Une ligne pilote", "Et un référent méthodes ou production."),
+                ("db", "L'accès aux données", "Postes, temps, compétences, présence (anonymisées).")]
+        cols = st.columns(3)
+        for col, (ic, t, b) in zip(cols, need):
+            col.markdown(card(ic, t, f"<p>{b}</p>"), unsafe_allow_html=True)
+    with t3:
+        choix = st.radio("Votre choix", [f"0{k} · {d['title']}" for k, d in IDEAS.items()], index=2,
+                         horizontal=True, label_visibility="collapsed")
+        if choix.startswith("03"):
+            st.info("Concept Line digitale : c'est notre recommandation, car elle sert de base aux autres idées.", icon=":material/recommend:")
+        else:
+            st.info(f"Vous avez choisi « {choix[5:]} ». Nous préparerons un prototype sur la ligne pilote.", icon=":material/rocket_launch:")
 
 
 def page_refs():
@@ -981,10 +1039,11 @@ def kpi(ic, label, value, sub="", status="info"):
 def page_dashboard():
     data = get_data()
     p = params(data)
-    header("Synthèse", "Tableau de bord de la ligne",
-           "Toutes les idées réunies sur un seul écran. Modifiez le scénario : tous les indicateurs se mettent à jour.")
-    data_badge()
-    st.write("")
+    h_1, h_2 = st.columns([3, 1], vertical_alignment="bottom")
+    with h_1:
+        header("Pilotage", "Tableau de bord de la ligne")
+    with h_2:
+        data_badge()
     with st.container(border=True):
         f1, f2, f3, f4 = st.columns([1, 1, 1, 1.6])
         dem0 = int(p["Demande_jour"])
@@ -1041,16 +1100,17 @@ def page_dashboard():
                        "ok" if eff >= .85 else "warn"), unsafe_allow_html=True)
     r2[1].markdown(kpi("users", "Postes tenus", f"{len(plan) - nt} / {len(plan)}", f"{len(absents)} absent(s), {nrep} remplacement(s)",
                        "ok" if nt == 0 else "bad"), unsafe_allow_html=True)
-    r2[2].markdown(kpi("flag", "Renforts disponibles", f"{len(libres)}", ", ".join(libres) if libres else "aucun opérateur libre",
+    r2[2].markdown(kpi("flag", "Renforts disponibles", f"{len(libres)}", "opérateurs présents non affectés" if libres else "aucun opérateur libre",
                        "ok" if libres else "warn"), unsafe_allow_html=True)
     r2[3].markdown(kpi("check", "Conformité routines", conf_txt, conf_sub, conf_st), unsafe_allow_html=True)
     st.write("")
 
     # ---- graphiques
-    g1, g2 = st.columns([1.35, 1], gap="medium")
-    with g1:
-        with st.container(border=True):
-            html('<h4 class="dh">Yamazumi : charge par poste</h4>')
+    L, R = st.columns([1.6, 1], gap="medium")
+    with L:
+        tY, tC, tT, tA = st.tabs(["Yamazumi", "Capacité", "Charge des postes", "Affectation"])
+    with tY:
+        with st.container():
             ops = data["Operations"].copy()
             ops["Temps_s"] = pd.to_numeric(ops["Temps_s"], errors="coerce").fillna(0)
             ops = ops.merge(ch[["Poste", "Nb_operateurs"]], on="Poste", how="left")
@@ -1064,10 +1124,9 @@ def page_dashboard():
                                 scale=alt.Scale(range=["#0A2A5E", "#1F5FAD", "#00A3E0", "#7FC8EC", "#B9DDF2"])),
                 order=alt.Order("Rang:N"), tooltip=["Poste", "Operation", "Temps_s"])
             rule = alt.Chart(pd.DataFrame({"t": [takt0]})).mark_rule(color="#F4A261", strokeWidth=3, strokeDash=[7, 5]).encode(y="t:Q")
-            st.altair_chart((bars + rule).properties(height=300), use_container_width=True)
-    with g2:
-        with st.container(border=True):
-            html('<h4 class="dh">Demande et capacité par scénario</h4>')
+            st.altair_chart((bars + rule).properties(height=250), use_container_width=True)
+    with tC:
+        with st.container():
             rows = []
             for n, dm, ab, h in [("Actuel", demande, absence, hs), ("Absence 10 %", demande, 10, hs),
                                  ("Pic +20 %", int(demande * 1.2), absence, hs), ("Pic + 60 min", int(demande * 1.2), absence, hs + 60)]:
@@ -1081,23 +1140,20 @@ def page_dashboard():
                 xOffset=alt.XOffset("Type:N", sort=["Demande", "Capacité"]), y=alt.Y("Pièces:Q", title="Pièces / jour"),
                 color=alt.Color("Type:N", scale=alt.Scale(domain=["Demande", "Capacité"], range=["#C9D3E0", "#1F5FAD"]),
                                 legend=alt.Legend(orient="bottom", title=None)),
-                tooltip=["Scénario", "Type", "Pièces"]).properties(height=300)
+                tooltip=["Scénario", "Type", "Pièces"]).properties(height=250)
             st.altair_chart(c, use_container_width=True)
 
-    g3, g4 = st.columns([1, 1.2], gap="medium")
-    with g3:
-        with st.container(border=True):
-            html('<h4 class="dh">Taux de charge par poste</h4>')
+    with tT:
+        with st.container():
             tc = alt.Chart(ch).mark_bar(cornerRadiusEnd=5).encode(
                 y=alt.Y("Poste:N", sort=pl, title=None), x=alt.X("Taux_charge:Q", title=None, axis=alt.Axis(format="%")),
                 color=alt.Color("Statut:N", scale=alt.Scale(domain=["Surchargé", "Bien chargé", "Sous-chargé"],
                                 range=["#E5484D", "#2BB673", "#F4A261"]), legend=alt.Legend(orient="bottom", title=None)),
                 tooltip=["Poste", "Designation", alt.Tooltip("Taux_charge:Q", format=".0%"), "Statut"])
             one = alt.Chart(pd.DataFrame({"x": [1]})).mark_rule(color="#0A2A5E", strokeDash=[4, 4]).encode(x="x:Q")
-            st.altair_chart((tc + one).properties(height=260), use_container_width=True)
-    with g4:
-        with st.container(border=True):
-            html('<h4 class="dh">Affectation du jour</h4>')
+            st.altair_chart((tc + one).properties(height=250), use_container_width=True)
+    with tA:
+        with st.container():
             st.dataframe(plan, hide_index=True, use_container_width=True, height=260,
                          column_config={"Statut": st.column_config.TextColumn("Statut")})
 
@@ -1111,9 +1167,8 @@ def page_dashboard():
         alerts.append(("bad", f"Poste {r['Poste']} non tenu : aucun opérateur présent formé à ce poste."))
     for _, r in ecarts.iterrows():
         alerts.append(("warn", f"Écart routine ({r['Responsable']}) : {r['Point_de_controle']}."))
-    a1, a2 = st.columns([1.6, 1], gap="medium")
-    with a1:
-        with st.container(border=True):
+    with R:
+        with st.container(border=True, height=290):
             html(f'<h4 class="dh">Alertes ({len(alerts)})</h4>')
             if alerts:
                 html("".join(f"<div class='ref' style='padding:8px 12px;background:{'#FDECEC' if s == 'bad' else '#FFF6EC'};"
@@ -1122,10 +1177,8 @@ def page_dashboard():
                              for s, t in alerts))
             else:
                 st.success("Aucune alerte : la ligne est bien équilibrée et la demande est couverte.", icon=":material/check_circle:")
-    with a2:
-        with st.container(border=True):
-            html('<h4 class="dh">Exporter le tableau de bord</h4><p style="color:#6B7A90;font-size:.9rem">'
-                 'Un fichier Excel avec les indicateurs, la charge des postes, l\'affectation, les scénarios et les alertes.</p>')
+    with R:
+        with st.container():
             kp = pd.DataFrame({"Indicateur": ["Demande", "Takt (s)", "Temps de cycle (s)", "Poste goulot", "Capacité (pcs/j)",
                                               "Couverture", "Efficience", "Postes tenus", "Conformité routines"],
                                "Valeur": [demande, round(takt0, 1), round(cyc, 1), goulot, cap, f"{couv:.0%}", f"{eff:.0%}",
@@ -1141,38 +1194,26 @@ def page_dashboard():
 
 
 # ------------------------------------------------------------------ navigation
+P_HOME = st.Page(page_home, title="Accueil", icon=":material/home:", default=True)
+P_DATA = st.Page(page_data, title="Données", icon=":material/upload_file:", url_path="donnees")
+P_I1 = st.Page(page_idea1, title="Répartition", icon=":material/groups:", url_path="repartition")
+P_I2 = st.Page(page_idea2, title="Capacité", icon=":material/speed:", url_path="capacite")
+P_I3 = st.Page(page_idea3, title="Concept Line", icon=":material/stacked_bar_chart:", url_path="concept-line")
+P_I4 = st.Page(page_idea4, title="Routines", icon=":material/fact_check:", url_path="routines")
+P_DASH = st.Page(page_dashboard, title="Tableau de bord", icon=":material/dashboard:", url_path="tableau-de-bord")
 pages = {
-    "Présentation": [
-        st.Page(page_home, title="Accueil", icon=":material/home:", default=True),
+    "": [P_HOME, P_DATA, P_I1, P_I2, P_I3, P_I4, P_DASH],
+    "Plus": [
         st.Page(page_start, title="Point de départ", icon=":material/flag:", url_path="depart"),
-    ],
-    "Outil": [
-        st.Page(page_data, title="Importer les données", icon=":material/upload_file:", url_path="donnees"),
-    ],
-    "Les 4 idées": [
-        st.Page(page_idea1, title="01 · Répartition du travail", icon=":material/groups:", url_path="repartition"),
-        st.Page(page_idea2, title="02 · Étude de capacité", icon=":material/speed:", url_path="capacite"),
-        st.Page(page_idea3, title="03 · Concept Line digitale", icon=":material/stacked_bar_chart:", url_path="concept-line"),
-        st.Page(page_idea4, title="04 · Routines digitales", icon=":material/fact_check:", url_path="routines"),
-    ],
-    "Synthèse": [
         st.Page(page_synergy, title="Synergie", icon=":material/hub:", url_path="synergie"),
         st.Page(page_roadmap, title="Feuille de route", icon=":material/route:", url_path="feuille-de-route"),
         st.Page(page_refs, title="Bibliographie", icon=":material/menu_book:", url_path="bibliographie"),
     ],
-    "Pilotage": [
-        st.Page(page_dashboard, title="Tableau de bord", icon=":material/dashboard:", url_path="tableau-de-bord"),
-    ],
 }
-with st.sidebar:
-    html('<div style="padding:.3rem 0 1rem"><div style="font-weight:800;font-size:1.15rem;letter-spacing:.02em">LEONI · Berchid</div>'
-         '<div style="font-size:.8rem;opacity:.75">Alternance GIPR · ENSAM Meknès</div></div>')
-nav = st.navigation(pages)
-with st.sidebar:
-    st.divider()
-    html('<div style="font-size:.78rem;opacity:.8">Fatiha Mahnoun<br>Karima Abdous<br>Oumaima Khair<br><br><b>Encadrante académique</b><br>Madame Bonou<br>'
-         '<b>Encadrant industriel</b><br>Anas Madani<br><br>Novembre 2026</div>')
+PG = {1: P_I1, 2: P_I2, 3: P_I3, 4: P_I4, "donnees": P_DATA, "dash": P_DASH}
+nav = st.navigation(pages, position="top")
 html('<div id="haut"></div>')
 nav.run()
-html('<div class="foot">Alternance GIPR · ENSAM Meknès × Leoni Wiring Systems Berchid · Sans fichier importé, l\'outil utilise des données d\'exemple</div>')
+html('<div class="foot"><b>Leoni Wiring Systems Berchid</b> × ENSAM Meknès · Alternance GIPR · '
+     'Fatiha Mahnoun, Karima Abdous, Oumaima Khair · Encadrants : Madame Bonou, Anas Madani</div>')
 html('<a class="totop" href="#haut" title="Haut de page">↑</a>')
